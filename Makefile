@@ -6,6 +6,17 @@ TEST ?= counter_test
 # Options of "make test": which scenario to run, and the random seed.
 SCENARIO ?= all
 SEED     ?= 1
+WIDTH    ?= 12
+HEIGHT   ?= 10
+
+# Which saved layout "make test-waves" uses: sobel_tb_top or pipeline.
+LAYOUT   ?= sobel_tb_top
+
+# How many random seeds "make regress" tries for each image size.
+SEEDS    ?= 25
+
+# How many simulations "make regress" runs at once. Empty: chosen by itself.
+JOBS     ?=
 
 DESIGN_SOURCES := $(wildcard rtl/*.sv) $(wildcard examples/*.sv)
 # Packages must be compiled before the files that import them.
@@ -17,22 +28,25 @@ UNIT_TESTS     := $(basename $(notdir $(wildcard tb/unit/*_test.sv)))
 # warning is off because design files contain no delays, so they need none.
 IVERILOG_FLAGS := -g2012 -Wall -Wno-timescale
 
-.PHONY: help unit waves test test-waves test-scoreboard lint clean
+.PHONY: help unit waves test test-waves test-scoreboard regress debug bugs lint clean
 .SECONDARY:
 
 help:
 	@echo "make unit                Run every unit test"
 	@echo "make waves TEST=<name>   Run one unit test and open it in GTKWave"
 	@echo "make test                Run the full test environment, all scenarios"
-	@echo "make test SCENARIO=<name> SEED=<number>"
+	@echo "make test SCENARIO=<name> SEED=<number> WIDTH=<number> HEIGHT=<number>"
 	@echo "make test-waves          Same options as make test, then open GTKWave"
 	@echo "make test-scoreboard     Check that a wrong result is really reported"
+	@echo "make regress SEEDS=25    Run many random tests on many image sizes"
+	@echo "make debug BUG=<number>  Plant a bug in a copy, for you to find"
+	@echo "make bugs                Prove that the tests notice every planted bug"
 	@echo "make lint                Check the design files with Verilator"
 	@echo "make clean               Delete generated files"
 	@echo ""
 	@echo "Unit tests: $(UNIT_TESTS)"
 	@echo "Scenarios:  all flat bright_right bright_left bright_bottom bright_top"
-	@echo "            checkerboard gradient extremes random stalled"
+	@echo "            checkerboard gradient extremes random stalled stress"
 
 unit: $(addprefix run-,$(UNIT_TESTS))
 	@echo "All unit tests passed."
@@ -55,26 +69,42 @@ waves: build/$(TEST).vvp
 	gtkwave build/$(TEST).fst $(wildcard waves/$(TEST).gtkw)
 
 # ---- The full test environment ----
-build/sobel_tb_top.vvp: $(TEST_PACKAGES) $(DESIGN_SOURCES) $(ENVIRONMENT)
+# The image size is fixed when compiling, so each size gets its own file.
+ENVIRONMENT_SOURCES := $(TEST_PACKAGES) $(DESIGN_SOURCES) $(ENVIRONMENT)
+COMPILED_TEST       := build/sobel_tb_top_$(WIDTH)x$(HEIGHT).vvp
+
+$(COMPILED_TEST): $(ENVIRONMENT_SOURCES)
 	@mkdir -p build
-	iverilog $(IVERILOG_FLAGS) -s sobel_tb_top -o $@ $^
+	iverilog $(IVERILOG_FLAGS) -s sobel_tb_top \
+		-Psobel_tb_top.IMAGE_WIDTH=$(WIDTH) -Psobel_tb_top.IMAGE_HEIGHT=$(HEIGHT) \
+		-o $@ $^
 
-RUN_ENVIRONMENT = vvp -n build/sobel_tb_top.vvp -fst +SCENARIO=$(SCENARIO) +SEED=$(SEED)
+RUN_ENVIRONMENT = vvp -n $(COMPILED_TEST) -fst +SCENARIO=$(SCENARIO) +SEED=$(SEED)
 
-test: build/sobel_tb_top.vvp
+test: $(COMPILED_TEST)
 	$(RUN_ENVIRONMENT)
 
-test-waves: build/sobel_tb_top.vvp
+test-waves: $(COMPILED_TEST)
 	-$(RUN_ENVIRONMENT)
-	gtkwave build/sobel_tb_top.fst $(wildcard waves/sobel_tb_top.gtkw)
+	gtkwave build/sobel_tb_top.fst $(wildcard waves/$(LAYOUT).gtkw)
 
 # One expected value is made wrong on purpose, so here the run MUST fail.
-test-scoreboard: build/sobel_tb_top.vvp
+test-scoreboard: $(COMPILED_TEST)
 	@if $(RUN_ENVIRONMENT) +SPOIL; then \
 		echo "FAIL: the scoreboard missed a wrong result"; exit 1; \
 	else \
 		echo "PASS: the scoreboard reported the wrong result, as it should"; \
 	fi
+
+regress:
+	python3 scripts/run_regression.py --seeds $(SEEDS) $(if $(JOBS),--jobs $(JOBS)) $(ENVIRONMENT_SOURCES)
+
+# ---- The debug lab ----
+debug:
+	@python3 scripts/bug_lab.py start $(BUG)
+
+bugs:
+	@python3 scripts/bug_lab.py check
 
 # Each file is linted with itself as the top module.
 lint:

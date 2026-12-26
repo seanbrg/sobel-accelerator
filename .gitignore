@@ -8,3 +8,8 @@ transcript
 *.wlf
 README.md
 /docs
+
+# Copies with planted bugs (make debug)
+debug_lab/
+bugs/
+scripts/bug_lab.py

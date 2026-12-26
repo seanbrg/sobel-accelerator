@@ -1,0 +1,69 @@
+[dumpfile] "build/sobel_tb_top.fst"
+[timestart] 0
+*-9.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@28
+sobel_tb_top.clock
+sobel_tb_top.reset
+@200
+-Pixels in
+@28
+sobel_tb_top.input_valid
+sobel_tb_top.input_ready
+@24
+sobel_tb_top.input_pixel[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.row[3:0]
+sobel_tb_top.design_under_test.window_generator_instance.column[3:0]
+@200
+-Window
+@28
+sobel_tb_top.design_under_test.window_valid
+@24
+sobel_tb_top.design_under_test.window_generator_instance.top_left[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.top_middle[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.top_right[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.middle_left[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.center[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.middle_right[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.bottom_left[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.bottom_middle[7:0]
+sobel_tb_top.design_under_test.window_generator_instance.bottom_right[7:0]
+@200
+-Stage 1
+@28
+sobel_tb_top.design_under_test.sobel_core_instance.stage1_valid
+@24
+sobel_tb_top.design_under_test.sobel_core_instance.left_sum[9:0]
+sobel_tb_top.design_under_test.sobel_core_instance.right_sum[9:0]
+sobel_tb_top.design_under_test.sobel_core_instance.top_sum[9:0]
+sobel_tb_top.design_under_test.sobel_core_instance.bottom_sum[9:0]
+@200
+-Stage 2
+@28
+sobel_tb_top.design_under_test.sobel_core_instance.stage2_valid
+@420
+sobel_tb_top.design_under_test.sobel_core_instance.gradient_x[10:0]
+sobel_tb_top.design_under_test.sobel_core_instance.gradient_y[10:0]
+@24
+sobel_tb_top.design_under_test.sobel_core_instance.magnitude[10:0]
+@200
+-Stage 3
+@28
+sobel_tb_top.design_under_test.result_valid
+@24
+sobel_tb_top.design_under_test.result_pixel[7:0]
+@200
+-FIFO
+@24
+sobel_tb_top.design_under_test.fifo_entry_count[4:0]
+@200
+-Results out
+@28
+sobel_tb_top.output_valid
+sobel_tb_top.output_ready
+@24
+sobel_tb_top.output_pixel[7:0]
+@200
+-Errors
+@24
+sobel_tb_top.scoreboard.error_count[31:0]
+sobel_tb_top.assertions.error_count[31:0]
