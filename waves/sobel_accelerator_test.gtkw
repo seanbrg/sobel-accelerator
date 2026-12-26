@@ -1,0 +1,24 @@
+[dumpfile] "build/sobel_accelerator_test.fst"
+[timestart] 1750000
+*-9.500000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@28
+sobel_accelerator_test.clock
+@200
+-Pixels in
+@28
+sobel_accelerator_test.input_valid
+sobel_accelerator_test.input_ready
+@24
+sobel_accelerator_test.input_pixel[7:0]
+@200
+-Waiting results
+@24
+sobel_accelerator_test.design_under_test.fifo_entry_count[4:0]
+@200
+-Results out
+@28
+sobel_accelerator_test.output_valid
+sobel_accelerator_test.output_ready
+@24
+sobel_accelerator_test.output_pixel[7:0]
+sobel_accelerator_test.error_count[31:0]
