@@ -23,7 +23,7 @@ module counter #(
         if (reset) begin
             count_value <= '0;
         end else if (count_enable) begin
-            count_value <= count_value + 2'd2;
+            count_value <= count_value + 1'b1;
         end
     end
 

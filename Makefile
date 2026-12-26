@@ -4,6 +4,8 @@
 TEST ?= counter_test
 
 DESIGN_SOURCES := $(wildcard rtl/*.sv) $(wildcard examples/*.sv)
+# Packages must be compiled before the files that import them.
+TEST_PACKAGES  := $(wildcard tb/env/*_pkg.sv)
 UNIT_TESTS     := $(basename $(notdir $(wildcard tb/unit/*_test.sv)))
 
 # -g2012 enables SystemVerilog; -Wall turns on compiler warnings. The timescale
@@ -25,9 +27,9 @@ unit: $(addprefix run-,$(UNIT_TESTS))
 	@echo "All unit tests passed."
 
 # Step 1: compile one test together with the design files.
-build/%.vvp: tb/unit/%.sv $(DESIGN_SOURCES)
+build/%.vvp: tb/unit/%.sv $(DESIGN_SOURCES) $(TEST_PACKAGES)
 	@mkdir -p build
-	iverilog $(IVERILOG_FLAGS) -s $* -o $@ $(DESIGN_SOURCES) $<
+	iverilog $(IVERILOG_FLAGS) -s $* -o $@ $(TEST_PACKAGES) $(DESIGN_SOURCES) $<
 
 # Step 2: simulate it. "-n" exits instead of prompting; "-fst" selects the
 # compact waveform format.

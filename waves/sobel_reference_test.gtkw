@@ -1,0 +1,29 @@
+[dumpfile] "build/sobel_reference_test.fst"
+[timestart] 0
+*-7.600000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@200
+-Top row
+@24
+sobel_reference_test.pixel_top_left[7:0]
+sobel_reference_test.pixel_top_middle[7:0]
+sobel_reference_test.pixel_top_right[7:0]
+@200
+-Middle row
+@24
+sobel_reference_test.pixel_middle_left[7:0]
+sobel_reference_test.pixel_center[7:0]
+sobel_reference_test.pixel_middle_right[7:0]
+@200
+-Bottom row
+@24
+sobel_reference_test.pixel_bottom_left[7:0]
+sobel_reference_test.pixel_bottom_middle[7:0]
+sobel_reference_test.pixel_bottom_right[7:0]
+@200
+-Result
+@420
+sobel_reference_test.gradient_x[31:0]
+sobel_reference_test.gradient_y[31:0]
+@24
+sobel_reference_test.magnitude[31:0]
+sobel_reference_test.error_count[31:0]
