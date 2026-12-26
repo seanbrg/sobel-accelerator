@@ -1,0 +1,34 @@
+[dumpfile] "build/sobel_tb_top.fst"
+[timestart] 0
+*-9.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@28
+sobel_tb_top.clock
+@200
+-Driver
+@28
+sobel_tb_top.input_valid
+sobel_tb_top.input_ready
+@24
+sobel_tb_top.input_pixel[7:0]
+@200
+-Receiver
+@28
+sobel_tb_top.output_valid
+sobel_tb_top.output_ready
+@24
+sobel_tb_top.output_pixel[7:0]
+@200
+-Output monitor
+@28
+sobel_tb_top.output_seen
+@24
+sobel_tb_top.seen_output_pixel[7:0]
+@200
+-Scoreboard
+@24
+sobel_tb_top.scoreboard.checked_count[31:0]
+sobel_tb_top.scoreboard.error_count[31:0]
+@200
+-Assertions
+@24
+sobel_tb_top.assertions.error_count[31:0]
