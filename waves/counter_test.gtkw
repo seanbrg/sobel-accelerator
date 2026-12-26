@@ -1,0 +1,10 @@
+[dumpfile] "build/counter_test.fst"
+[timestart] 0
+[treeopen] counter_test.
+@28
+counter_test.clock
+counter_test.reset
+counter_test.count_enable
+@24
+counter_test.count_value[3:0]
+counter_test.error_count[31:0]
