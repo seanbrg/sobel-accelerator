@@ -1,0 +1,43 @@
+[dumpfile] "build/window_generator_test.fst"
+[timestart] 0
+*-7.600000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@28
+window_generator_test.small_image.clock
+window_generator_test.small_image.reset
+@200
+-Arriving pixel
+@28
+window_generator_test.small_image.pixel_valid
+@24
+window_generator_test.small_image.pixel[7:0]
+window_generator_test.small_image.design_under_test.row[1:0]
+window_generator_test.small_image.design_under_test.column[2:0]
+@200
+-Same column - rows above
+@24
+window_generator_test.small_image.design_under_test.pixel_two_rows_above[7:0]
+window_generator_test.small_image.design_under_test.pixel_one_row_above[7:0]
+@200
+-Window
+@28
+window_generator_test.small_image.window_valid
+@24
+window_generator_test.small_image.design_under_test.top_left[7:0]
+window_generator_test.small_image.design_under_test.top_middle[7:0]
+window_generator_test.small_image.design_under_test.top_right[7:0]
+@200
+-Middle row
+@24
+window_generator_test.small_image.design_under_test.middle_left[7:0]
+window_generator_test.small_image.design_under_test.center[7:0]
+window_generator_test.small_image.design_under_test.middle_right[7:0]
+@200
+-Bottom row
+@24
+window_generator_test.small_image.design_under_test.bottom_left[7:0]
+window_generator_test.small_image.design_under_test.bottom_middle[7:0]
+window_generator_test.small_image.design_under_test.bottom_right[7:0]
+@200
+-Check
+@24
+window_generator_test.small_image.error_count[31:0]

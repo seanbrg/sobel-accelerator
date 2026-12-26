@@ -1,0 +1,11 @@
+[dumpfile] "build/line_buffer_test.fst"
+[timestart] 0
+*-7.600000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@28
+line_buffer_test.clock
+line_buffer_test.write_enable
+@24
+line_buffer_test.column[2:0]
+line_buffer_test.write_pixel[7:0]
+line_buffer_test.read_pixel[7:0]
+line_buffer_test.error_count[31:0]
