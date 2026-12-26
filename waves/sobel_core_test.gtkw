@@ -1,0 +1,50 @@
+[dumpfile] "build/sobel_core_test.fst"
+[timestart] 0
+*-7.600000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@28
+sobel_core_test.clock
+sobel_core_test.reset
+@200
+-Input window
+@28
+sobel_core_test.window_valid
+@24
+sobel_core_test.design_under_test.top_left[7:0]
+sobel_core_test.design_under_test.top_middle[7:0]
+sobel_core_test.design_under_test.top_right[7:0]
+sobel_core_test.design_under_test.middle_left[7:0]
+sobel_core_test.design_under_test.middle_right[7:0]
+sobel_core_test.design_under_test.bottom_left[7:0]
+sobel_core_test.design_under_test.bottom_middle[7:0]
+sobel_core_test.design_under_test.bottom_right[7:0]
+@200
+-Stage 1 - side sums
+@28
+sobel_core_test.design_under_test.stage1_valid
+@24
+sobel_core_test.design_under_test.left_sum[9:0]
+sobel_core_test.design_under_test.right_sum[9:0]
+sobel_core_test.design_under_test.top_sum[9:0]
+sobel_core_test.design_under_test.bottom_sum[9:0]
+@200
+-Stage 2 - gradients
+@28
+sobel_core_test.design_under_test.stage2_valid
+@420
+sobel_core_test.design_under_test.gradient_x[10:0]
+sobel_core_test.design_under_test.gradient_y[10:0]
+@24
+sobel_core_test.design_under_test.magnitude[10:0]
+@200
+-Stage 3 - result
+@28
+sobel_core_test.result_valid
+@24
+sobel_core_test.result_pixel[7:0]
+@200
+-Checked at falling edge
+@28
+sobel_core_test.expected_valid
+@24
+sobel_core_test.expected_pixel[31:0]
+sobel_core_test.error_count[31:0]
